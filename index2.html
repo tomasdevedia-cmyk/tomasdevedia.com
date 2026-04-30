@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Juego Infinito - Tomás de Vedia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --azul: #1E3A8A;
+            --celeste: #0EA5E9;
+            --gris: #6B7280;
+            --gris-oscuro: #374151;
+            --blanco: #FFFFFF;
+            --gris-claro: #F3F4F6;
+            --gris-muy-claro: #F9FAFB;
+            --texto-primario: #1F2937;
+            --texto-secundario: #6B7280;
+            --borde: #E5E7EB;
+            --azul-claro: #EFF6FF;
+            --celeste-claro: #ECFDF5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--texto-primario);
+            background-color: var(--blanco);
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--blanco);
+            border-bottom: 1px solid var(--borde);
+            z-index: 50;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--celeste);
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a, .nav-menu button {
+            color: var(--texto-primario);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu button:hover {
+            color: var(--celeste);
+        }
+
+        .btn-newsletter {
+            background-color: var(--azul);
+            color: var(--blanco);
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn-newsletter:hover {
+            background-color: var(--celeste);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--texto-primario);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(14, 165, 233, 0.05) 100%);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--azul);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--texto-secundario);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--azul);
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--celeste);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--azul);
+            padding: 1rem 2rem;
+            border: 2px solid var(--azul);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--azul);
+            color: var(--blanco);
+        }
+
+        /* Libros Section */
+        .libros {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--texto-primario);
+        }
+
+        .libros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .libro-card {
+            background-color: var(--blanco);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 2px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .libro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15);
+        }
+
+        .libro-cover {
+            width: 100%;
+            height: 250px;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+        }
+
+        .libro-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .libro-card p {
+            color: var(--texto-secundario);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .libro-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .libro-buttons button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .libro-buttons button:hover {
+            opacity: 0.9;
+        }
+
+        /* Blog Section */
+        .blog {
+            padding: 6rem 2rem;
+            background-color: var(--gris-claro);
+        }
+
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .articulos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .articulo-card {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            transition: box-shadow 0.3s;
+        }
+
+        .articulo-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .articulo-imagen {
+            width: 100%;
+            height: 200px;
+            background-color: var(--azul);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+        }
+
+        .articulo-contenido {
+            padding: 1.5rem;
+        }
+
+        .categoria-tag {
+            display: inline-block;
+            background-color: var(--celeste-claro);
+            color: var(--azul);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .articulo-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--texto-primario);
+        }
+
+        .articulo-card .excerpt {
+            color: var(--texto-secundario);
+            margin-bottom: 1rem;
+            font-size: 14px;
+        }
+
+        .articulo-fecha {
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* YouTube Section */
+        .youtube {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .youtube-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .youtube-video {
+            background-color: var(--azul);
+            border-radius: 8px;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+        }
+
+        .youtube-texto h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--texto-primario);
+        }
+
+        .youtube-texto p {
+            color: var(--texto-secundario);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .btn-youtube {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--celeste);
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-youtube:hover {
+            background-color: var(--azul);
+        }
+
+        /* Sobre Mí Section */
+        .sobremi {
+            padding: 6rem 2rem;
+            background-color: var(--gris-claro);
+        }
+
+        .sobremi-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .sobremi-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .sobremi-imagen {
+            background-color: var(--azul);
+            border-radius: 8px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 120px;
+        }
+
+        .sobremi-texto p {
+            font-size: 16px;
+            color: var(--texto-secundario);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .redes-sociales {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .redes-sociales a {
+            color: var(--celeste);
+            text-decoration: none;
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .redes-sociales a:hover {
+            transform: scale(1.2);
+            color: var(--azul);
+        }
+
+        /* Newsletter Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--blanco);
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--texto-secundario);
+        }
+
+        .modal h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--texto-primario);
+        }
+
+        .modal-intro {
+            color: var(--texto-secundario);
+            margin-bottom: 2rem;
+        }
+
+        .modal form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal input {
+            padding: 0.75rem;
+            border: 1px solid var(--borde);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .modal input:focus {
+            outline: none;
+            border-color: var(--celeste);
+        }
+
+        .modal-submit {
+            background-color: var(--azul);
+            color: var(--blanco);
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .modal-submit:hover {
+            background-color: var(--celeste);
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .success-message h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--azul);
+        }
+
+        .success-message p {
+            color: var(--texto-secundario);
+        }
+
+        /* Contacto Section */
+        .contacto {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contacto-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contacto-info h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--texto-primario);
+        }
+
+        .contacto-info > p {
+            color: var(--texto-secundario);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        .info-item .icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .info-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--texto-primario);
+        }
+
+        .info-item a {
+            color: var(--celeste);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-item a:hover {
+            color: var(--azul);
+        }
+
+        .contacto-redes {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contacto-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--texto-primario);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--borde);
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--texto-primario);
+            background-color: var(--blanco);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--celeste);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .btn-enviar {
+            background-color: var(--azul);
+            color: var(--blanco);
+            padding: 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--celeste);
+        }
+
+        .contacto-success {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--gris-claro);
+            border-radius: 8px;
+            color: var(--azul);
+        }
+
+        #contacto-respuesta {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #D1FAE5;
+            color: #065F46;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-contact {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-contact:hover {
+            opacity: 0.8;
+        }
+
+        .footer-redes {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-redes a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-redes a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-menu.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--blanco);
+                padding: 1rem 2rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--borde);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .youtube-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sobremi-content {
+                grid-template-columns: 1fr;
+            }
+
+            .libros-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Tomás de Vedia</div>
+            <ul class="nav-menu">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#libros">LIBROS</a></li>
+                <li><a href="#blog">BLOG</a></li>
+                <li><a href="#youtube">YOUTUBE</a></li>
+                <li><a href="#sobremi">QUIÉN SOY</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+                <li><button class="btn-newsletter" onclick="abrirNewsletter()">NEWSLETTER</button></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>El Juego Infinito</h1>
+            <p>Divulgador de mentalidad deportiva. Aquí descubrirás cómo entrenar tu mente para alcanzar tu máximo potencial en el deporte y en la vida.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="abrirNewsletter()">Suscribirse al Newsletter</button>
+                <button class="btn-secondary" onclick="irA('libros')">Explorar Contenido</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libros Section -->
+    <section class="libros" id="libros">
+        <h2 class="section-title">Mis Libros</h2>
+        <div class="libros-grid">
+            <div class="libro-card" style="border-color: #1E3A8A;">
+                <div class="libro-cover" style="background-color: #1E3A8A;">📚</div>
+                <h3 style="color: #1E3A8A;">Mente fría, Corazón caliente</h3>
+                <p>Descubre cómo mantener la claridad mental sin perder la pasión. Un viaje hacia el equilibrio perfecto entre la razón y la emoción.</p>
+                <div class="libro-buttons">
+                    <button style="background-color: #1E3A8A; color: white;">Comprar</button>
+                    <button style="background-color: transparent; color: #1E3A8A; border: 1px solid #1E3A8A;">Más info</button>
+                </div>
+            </div>
+
+            <div class="libro-card" style="border-color: #0EA5E9;">
+                <div class="libro-cover" style="background-color: #0EA5E9; color: white;">📖</div>
+                <h3 style="color: #0EA5E9;">Amar el juego</h3>
+                <p>La clave para alcanzar el éxito en el deporte y en la vida es aprender a amar el proceso. Encuentra tu propósito verdadero.</p>
+                <div class="libro-buttons">
+                    <button style="background-color: #0EA5E9; color: white;">Comprar</button>
+                    <button style="background-color: transparent; color: #0EA5E9; border: 1px solid #0EA5E9;">Más info</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="blog-container">
+            <h2 class="section-title">Últimos Artículos</h2>
+            <div class="articulos-grid">
+                <div class="articulo-card">
+                    <div class="articulo-imagen">📄</div>
+                    <div class="articulo-contenido">
+                        <span class="categoria-tag">Mentalidad</span>
+                        <h3>La mentalidad ganadora en los deportes</h3>
+                        <p class="excerpt">Aprende cómo los campeones entrenan su mente para lograr resultados extraordinarios.</p>
+                        <div class="articulo-fecha">15 Abril 2024</div>
+                    </div>
+                </div>
+
+                <div class="articulo-card">
+                    <div class="articulo-imagen">📄</div>
+                    <div class="articulo-contenido">
+                        <span class="categoria-tag">Rendimiento</span>
+                        <h3>Cómo mantener el enfoque bajo presión</h3>
+                        <p class="excerpt">Técnicas probadas para concentrarte cuando más importa. La diferencia entre ganar y perder.</p>
+                        <div class="articulo-fecha">8 Abril 2024</div>
+                    </div>
+                </div>
+
+                <div class="articulo-card">
+                    <div class="articulo-imagen">📄</div>
+                    <div class="articulo-contenido">
+                        <span class="categoria-tag">Desarrollo</span>
+                        <h3>Resiliencia: aprender de los fracasos</h3>
+                        <p class="excerpt">El fracaso es una oportunidad disfrazada. Descubre cómo convertir derrotas en victorias.</p>
+                        <div class="articulo-fecha">1 Abril 2024</div>
+                    </div>
+                </div>
+
+                <div class="articulo-card">
+                    <div class="articulo-imagen">📄</div>
+                    <div class="articulo-contenido">
+                        <span class="categoria-tag">Técnicas</span>
+                        <h3>Visualización mental para mejores resultados</h3>
+                        <p class="excerpt">La visualización es una herramienta poderosa usada por atletas élite en todo el mundo.</p>
+                        <div class="articulo-fecha">25 Marzo 2024</div>
+                    </div>
+                </div>
+
+                <div class="articulo-card">
+                    <div class="articulo-imagen">📄</div>
+                    <div class="articulo-contenido">
+                        <span class="categoria-tag">Mentalidad</span>
+                        <h3>El poder del corazón en la competencia</h3>
+                        <p class="excerpt">La pasión genuina es lo que distingue a los ganadores. Cómo mantener tu corazón en el juego.</p>
+                        <div class="articulo-fecha">18 Marzo 2024</div>
+                    </div>
+                </div>
+
+                <div class="articulo-card">
+                    <div class="articulo-imagen">📄</div>
+                    <div class="articulo-contenido">
+                        <span class="categoria-tag">Desarrollo</span>
+                        <h3>Entrena tu mente como entrenas tu cuerpo</h3>
+                        <p class="excerpt">La mente también necesita entrenamiento disciplinado. Rutinas para un mindset ganador.</p>
+                        <div class="articulo-fecha">11 Marzo 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Section -->
+    <section class="youtube" id="youtube">
+        <h2 class="section-title">Mi Canal de YouTube</h2>
+        <div class="youtube-content">
+            <div class="youtube-video">▶️</div>
+            <div class="youtube-texto">
+                <h3>Contenido Exclusivo de Mentalidad y Deporte</h3>
+                <p>En mi canal encontrarás videos, entrevistas y análisis profundos sobre cómo desarrollar una mentalidad ganadora. Desde técnicas de visualización hasta estrategias de resiliencia, todo lo que necesitas para alcanzar tu máximo potencial.</p>
+                <p>Cada semana publico contenido nuevo. Suscríbete para no perderte ningún video y únete a una comunidad de personas comprometidas con su desarrollo.</p>
+                <a href="https://youtube.com" target="_blank" class="btn-youtube">▶️ Suscribirse al Canal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí Section -->
+    <section class="sobremi" id="sobremi">
+        <div class="sobremi-container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="sobremi-content">
+                <div class="sobremi-imagen">❤️</div>
+                <div>
+                    <p>Soy Tomás de Vedia, divulgador especializado en mentalidad deportiva y desarrollo personal. Mi misión es ayudarte a entrenar tu mente de la misma manera que entrenas tu cuerpo.</p>
+                    <p>A través de mis libros, newsletters y contenido en redes, comparto estrategias y herramientas comprobadas que utilizan atletas de élite, emprendedores y líderes para mantener una mente fría en situaciones de presión, sin perder el corazón caliente que impulsa la pasión verdadera.</p>
+                    <p>Creo que el verdadero éxito viene de equilibrar la razón y la emoción. Mente fría para tomar decisiones claras, corazón caliente para actuar con pasión y propósito.</p>
+                    <div class="redes-sociales">
+                        <a href="https://twitter.com" target="_blank" title="Twitter">𝕏</a>
+                        <a href="https://linkedin.com" target="_blank" title="LinkedIn">in</a>
+                        <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+                        <a href="https://youtube.com" target="_blank" title="YouTube">▶️</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Modal -->
+    <div class="modal" id="newsletterModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarNewsletter()">×</button>
+            <div id="modal-form">
+                <h2>Recibí contenido exclusivo</h2>
+                <p class="modal-intro">Suscríbete a mi newsletter y recibe cada semana tips sobre mentalidad y deporte directo a tu email.</p>
+                <form onsubmit="enviarFormulario(event)">
+                    <input type="email" placeholder="tu@email.com" required>
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="text" placeholder="Tu apellido" required>
+                    <button type="submit" class="modal-submit">Suscribirse</button>
+                </form>
+            </div>
+            <div id="modal-success" style="display: none;">
+                <div class="success-message">
+                    <h3>¡Bienvenido!</h3>
+                    <p>Tu suscripción ha sido confirmada. Recibirás contenido exclusivo cada semana.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contacto Section -->
+    <section class="contacto" id="contacto">
+        <div class="contacto-container">
+            <h2 class="section-title">Ponte en Contacto</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>¿Tienes una pregunta?</h3>
+                    <p>Me encantaría escucharte. Ya sea que tengas una pregunta, sugerencia o simplemente quieras saludar, no dudes en contactarme.</p>
+                    
+                    <div class="info-item">
+                        <span class="icon">📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:tomasdevedia@gmail.com">tomasdevedia@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="icon">🌐</span>
+                        <div>
+                            <h4>Redes Sociales</h4>
+                            <div class="contacto-redes">
+                                <a href="https://twitter.com" target="_blank">Twitter</a>
+                                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                                <a href="https://instagram.com" target="_blank">Instagram</a>
+                                <a href="https://youtube.com" target="_blank">YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contacto-form" onsubmit="enviarContacto(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+                    <div id="contacto-respuesta" style="display: none;">
+                        ¡Gracias! Tu mensaje ha sido enviado correctamente.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Tomás de Vedia</h4>
+                    <p>Divulgador de mentalidad y deporte. Ayudando a otros a entrenar su mente para alcanzar su máximo potencial.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <a href="mailto:tomasdevedia@gmail.com" class="footer-contact">✉️ tomasdevedia@gmail.com</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Sígueme</h4>
+                    <div class="footer-redes">
+                        <a href="https://twitter.com" target="_blank">𝕏</a>
+                        <a href="https://linkedin.com" target="_blank">in</a>
+                        <a href="https://instagram.com" target="_blank">📷</a>
+                        <a href="https://youtube.com" target="_blank">▶️</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Tomás de Vedia. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funciones para el menú móvil
+        function toggleMenu() {
+            const menu = document.querySelector('.nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        // Funciones para el newsletter
+        function abrirNewsletter() {
+            const modal = document.getElementById('newsletterModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarNewsletter() {
+            const modal = document.getElementById('newsletterModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            localStorage.setItem('newsletterClosed', 'true');
+        }
+
+        function enviarFormulario(event) {
+            event.preventDefault();
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('modal-form').style.display = 'none';
+            document.getElementById('modal-success').style.display = 'block';
+            
+            // Cerrar después de 2 segundos
+            setTimeout(() => {
+                cerrarNewsletter();
+                document.getElementById('modal-form').style.display = 'block';
+                document.getElementById('modal-success').style.display = 'none';
+                event.target.reset();
+            }, 2000);
+        }
+
+        // Función para navegar
+        function irA(seccion) {
+            const elemento = document.getElementById(seccion);
+            elemento.scrollIntoView({ behavior: 'smooth' });
+            document.querySelector('.nav-menu').classList.remove('active');
+        }
+
+        // Función para enviar contacto
+        function enviarContacto(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const asunto = document.getElementById('asunto').value;
+            const mensaje = document.getElementById('mensaje').value;
+
+            // Crear enlace mailto
+            const mailtoLink = `mailto:tomasdevedia@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(`Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`)}`;
+            window.location.href = mailtoLink;
+
+            // Mostrar mensaje de éxito
+            const respuesta = document.getElementById('contacto-respuesta');
+            respuesta.style.display = 'block';
+            
+            // Limpiar formulario
+            event.target.reset();
+            
+            // Ocultar mensaje después de 3 segundos
+            setTimeout(() => {
+                respuesta.style.display = 'none';
+            }, 3000);
+        }
+
+        // Cerrar modal cuando se hace clic fuera
+        document.getElementById('newsletterModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                cerrarNewsletter();
+            }
+        });
+
+        // Mostrar modal al cargar si no fue cerrado antes
+        window.addEventListener('load', function() {
+            if (!localStorage.getItem('newsletterClosed')) {
+                setTimeout(() => {
+                    abrirNewsletter();
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
